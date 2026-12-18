@@ -105,9 +105,7 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:6
 <fieldset><legend>Your details</legend><div class="grid">
 <label>Full name<input id="nm" required autocomplete="name"></label>
 <label>Phone / WhatsApp number<input id="ph" required inputmode="tel" autocomplete="tel"></label>
-<label>Country<input id="co" required autocomplete="country-name"></label>
-<label>City<input id="ci" required autocomplete="address-level2"></label>
-<label class="full">Full delivery address<textarea id="ad" required autocomplete="street-address"></textarea></label>
+<label class="full">Full address<textarea id="ad" autocomplete="street-address"></textarea></label>
 <label class="full">Anything else we should know<textarea id="ex"></textarea></label>
 </div></fieldset>
 <p class="note">Send your design or photos in the WhatsApp chat after the order message opens. We will reply with the price and delivery charge.</p>
@@ -206,7 +204,8 @@ $("of").onsubmit=e=>{
  e.preventDefault();
  const s=S[$("prod").value];
  const d=G[s[2]].map(([l],i)=>l+": "+$("f"+i).value).join("\n");
- const t=`Hello Asian Press, I want to place an order.\n\nProduct: ${s[0]}\n${d}\n\nName: ${$("nm").value}\nPhone: ${$("ph").value}\nCountry: ${$("co").value}\nCity: ${$("ci").value}\nAddress: ${$("ad").value}\n`+($("ex").value?`Note: ${$("ex").value}\n`:"")+"\nPlease tell me the price and delivery charge.";
+ const addr=$("ad").value.trim();
+ const t=`Hello Asian Press, I want to place an order.\n\nProduct: ${s[0]}\n${d}\n\nName: ${$("nm").value}\nPhone: ${$("ph").value}\n`+(addr?`Address: ${addr}\n`:"")+($("ex").value?`Note: ${$("ex").value}\n`:"")+"\nPlease tell me the price and delivery charge.";
  window.open(wa(t),"_blank");
 };
 $("crs").innerHTML=C.map(c=>`<div class="item"><div class="lf"><span class="ic" aria-hidden="true">${CI[c]}</span><strong>${esc(c)}</strong></div><a class="btn" target="_blank" rel="noopener" href="${wa("Hello Asian Computer Institute, I want to know about the "+c+" course.")}">Ask</a></div>`).join("");
@@ -233,7 +232,7 @@ const D={"Services":"सेवाहरू","Place an order":"अर्डर �
 "Our services":"हाम्रा सेवाहरू","Tap Order to fill in the details for that product, or Ask to chat with us on WhatsApp.":"त्यो सामग्रीको विवरण भर्न अर्डर थिच्नुहोस्, वा WhatsApp मा कुरा गर्न सोध्नुहोस् थिच्नुहोस्।",
 "Order":"अर्डर","Ask":"सोध्नुहोस्",
 "Choose a product, fill in the details, and send. WhatsApp opens with your order ready to send to us.":"सामग्री छान्नुहोस्, विवरण भर्नुहोस् र पठाउनुहोस्। तपाईंको अर्डर तयार भएर WhatsApp खुल्छ।",
-"What do you want to print?":"के प्रिन्ट गराउने?","Your details":"तपाईंको विवरण","Full name":"पूरा नाम","Phone / WhatsApp number":"फोन / WhatsApp नम्बर","Country":"देश","City":"सहर","Full delivery address":"डेलिभरी ठेगाना (पूरा)","Anything else we should know":"हामीले जान्नुपर्ने अरू कुरा",
+"What do you want to print?":"के प्रिन्ट गराउने?","Your details":"तपाईंको विवरण","Full name":"पूरा नाम","Phone / WhatsApp number":"फोन / WhatsApp नम्बर","Full address":"पूरा ठेगाना","Anything else we should know":"हामीले जान्नुपर्ने अरू कुरा",
 "Send your design or photos in the WhatsApp chat after the order message opens. We will reply with the price and delivery charge.":"अर्डर सन्देश खुलेपछि WhatsApp च्याटमा आफ्नो डिजाइन वा फोटो पठाउनुहोस्। हामी मूल्य र डेलिभरी शुल्क सहित जवाफ दिन्छौं।",
 "Send order on WhatsApp":"WhatsApp मा अर्डर पठाउनुहोस्",
 "Wedding card designs":"शादी कार्डका डिजाइनहरू","Choose a card type to see designs. We send them to you on WhatsApp.":"डिजाइन हेर्न कार्डको प्रकार छान्नुहोस्। हामी WhatsApp मा पठाइदिन्छौं।",
@@ -263,4 +262,3 @@ draw();faq();apply();
 </script>
 </body>
 </html>
-

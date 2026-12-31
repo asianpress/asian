@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place an Order | Asian Printing Press</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'] },
+                    colors: { brandNavy: '#0f172a', brandRed: '#dc2626', brandYellow: '#facc15' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-brandNavy text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.png" alt="Asian Press Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border-2 border-brandYellow shrink-0"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-10 h-10 rounded-xl bg-brandRed border-2 border-brandYellow items-center justify-center font-extrabold shrink-0">AP</div>
+                <div>
+                    <h1 class="text-base font-extrabold">Asian Printing Press <span class="text-brandYellow">&amp; Training</span></h1>
+                    <p class="text-[11px] text-slate-300">Fast Order Desk • Worldwide Delivery</p>
+                </div>
+            </a>
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+                <a href="index.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🏠 Home &amp; Services</a>
+                <a href="customizer.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎨 2D/3D Customizer</a>
+                <a href="order.html" class="tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🛒 Place an Order</a>
+                <a href="institute.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎓 Computer Institute</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="flex-grow fade-in max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-6">
+            <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Fast Order Desk</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Place an Order</h2>
+            <p class="text-slate-600 text-sm mt-1">Fill in your details and WhatsApp (+977 9705111005) opens with your order ready.</p>
+        </div>
+
+        <form onsubmit="submitPlaceOrder(event)" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+            <div>
+                <label for="po-product" class="block text-sm font-bold text-brandNavy mb-2">What do you want to print / book?</label>
+                <select id="po-product" onchange="renderOrderDynamicFields()" class="w-full border-2 border-slate-300 focus:border-brandRed rounded-xl px-4 py-3 text-sm sm:text-base font-bold bg-slate-50"></select>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 space-y-4">
+                <h3 id="po-dynamic-title" class="text-base font-extrabold text-brandRed">Details</h3>
+                <div id="po-dynamic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 space-y-4">
+                <h3 class="text-base font-extrabold text-brandRed">Your details</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="po-name" required placeholder="Full name *" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm">
+                    <input type="tel" id="po-phone" required placeholder="Phone / WhatsApp *" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm">
+                    <textarea id="po-address" required rows="3" placeholder="Full address (Worldwide delivery available) *" class="sm:col-span-2 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg">
+                💬 Send Order to WhatsApp (+977 9705111005)
+            </button>
+        </form>
+    </main>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-brandYellow text-sm font-semibold"></div>
+
+    <script src="config.js"></script>
+    <script src="order.js"></script>
+</body>
+</html>

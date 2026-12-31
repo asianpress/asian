@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Customizer | Asian Printing Press</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'] },
+                    colors: { brandNavy: '#0f172a', brandRed: '#dc2626', brandYellow: '#facc15' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-brandNavy text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.png" alt="Asian Press Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border-2 border-brandYellow shrink-0"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-10 h-10 rounded-xl bg-brandRed border-2 border-brandYellow items-center justify-center font-extrabold shrink-0">AP</div>
+                <div>
+                    <h1 class="text-base font-extrabold">Asian Printing Press <span class="text-brandYellow">&amp; Training</span></h1>
+                    <p class="text-[11px] text-slate-300">Interactive 3D Product Customizer</p>
+                </div>
+            </a>
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+                <a href="index.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🏠 Home &amp; Services</a>
+                <a href="customizer.html" class="tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎨 3D Customizer</a>
+                <a href="order.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🛒 Place an Order</a>
+                <a href="institute.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎓 Computer Institute</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="flex-grow fade-in max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-6">
+            <span class="text-brandRed font-bold text-xs uppercase tracking-widest">Interactive 3D Mockup Studio</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Customize Your Product &amp; Order on WhatsApp</h2>
+            <p class="text-slate-600 text-sm mt-1">Drag to orbit, scroll to zoom — upload your photo with clean no-pre-text framing, and optionally add custom text.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                    <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">1. Choose Product</h3>
+                    <div id="product-buttons" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="font-bold text-xs uppercase tracking-wider text-slate-500">2. Photo &amp; Text</h3>
+                    <input type="file" id="photo-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:font-bold file:bg-brandNavy file:text-white cursor-pointer">
+                    <p id="photo-meta-hint" class="text-[11px] text-slate-500">Tip: Use 1000×1000px+ for crisp sublimation print quality.</p>
+
+                    <div class="grid grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600">Zoom: <span id="zoom-val">1.00x</span></label>
+                            <input type="range" id="photo-zoom" min="0.5" max="3" step="0.05" value="1" oninput="updateMockup()" class="w-full accent-brandRed">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600">Pan X</label>
+                            <input type="range" id="photo-pan-x" min="-150" max="150" step="2" value="0" oninput="updateMockup()" class="w-full accent-brandNavy">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600">Pan Y</label>
+                            <input type="range" id="photo-pan-y" min="-150" max="150" step="2" value="0" oninput="updateMockup()" class="w-full accent-brandNavy">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" onclick="resetPhotoControls()" class="text-xs bg-slate-200 hover:bg-slate-300 font-semibold px-3 py-1.5 rounded-lg">Reset</button>
+                        <button type="button" onclick="clearPhoto()" class="text-xs bg-red-100 hover:bg-red-200 text-brandRed font-semibold px-3 py-1.5 rounded-lg">Remove Photo</button>
+                    </div>
+
+                    <div class="space-y-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-brandNavy cursor-pointer">
+                                <input type="checkbox" id="cust-text-enabled" onchange="toggleCustomText()" class="accent-brandRed">
+                                <span>Add Custom Text (Optional)</span>
+                            </label>
+                            <button type="button" onclick="clearCustomText()" class="text-[11px] font-semibold text-slate-500 hover:text-brandRed">Clear</button>
+                        </div>
+                        <div id="cust-text-controls" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div class="sm:col-span-2">
+                                <input type="text" id="cust-text" value="" placeholder="Write your text here..." oninput="updateMockup()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:ring-2 focus:ring-brandRed">
+                            </div>
+                            <div>
+                                <input type="color" id="cust-text-color" value="#0f172a" onchange="updateMockup()" title="Text Color" class="w-full h-10 border border-slate-300 rounded-lg cursor-pointer p-0.5 bg-white">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="flex items-start gap-3 bg-yellow-50 border-2 border-brandYellow rounded-2xl p-4 cursor-pointer">
+                    <input type="checkbox" id="upsell-keyring" onchange="updateOrderTotal()" class="mt-1 w-4 h-4 accent-brandRed">
+                    <div class="flex-grow">
+                        <p class="font-extrabold text-sm text-brandNavy">🎁 Special Combo Offer!</p>
+                        <p class="text-xs text-slate-700">Add a matching photo keyring for <strong>Rs. 150</strong>.</p>
+                    </div>
+                    <span class="bg-brandRed text-white text-xs font-bold px-2 py-1 rounded-lg">+Rs. 150</span>
+                </label>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="font-bold text-base">Live Preview</h3>
+                        <div class="flex items-center gap-2">
+
+                            <button type="button" onclick="downloadMockup()" class="bg-brandNavy text-white text-xs font-bold px-3.5 py-2 rounded-lg">⬇ Save</button>
+                        </div>
+                    </div>
+
+                    <div id="preview-3d-wrap" class="relative bg-gradient-to-b from-slate-100 to-slate-300 rounded-xl overflow-hidden border border-slate-300 shadow-inner" style="height:440px;">
+                        <div id="threejs-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                        <div class="absolute top-3 right-3 flex gap-1.5">
+                            <button type="button" onclick="set3DCameraPreset('front')" class="bg-white/90 hover:bg-white text-brandNavy text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">Front</button>
+                            <button type="button" onclick="set3DCameraPreset('angle')" class="bg-white/90 hover:bg-white text-brandNavy text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">3/4</button>
+                            <button type="button" onclick="set3DCameraPreset('top')" class="bg-white/90 hover:bg-white text-brandNavy text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">Top</button>
+                        </div>
+                        <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                            <button type="button" id="btn-autorotate" onclick="toggleAutoRotate()" class="bg-white/90 hover:bg-white text-brandNavy text-xs font-bold px-3 py-1.5 rounded-lg shadow">⟳ Auto-Rotate: ON</button>
+                            <button type="button" onclick="reset3DView()" class="bg-white/90 hover:bg-white text-brandNavy text-xs font-bold px-3 py-1.5 rounded-lg shadow">↺ Reset</button>
+                        </div>
+                        <div class="hidden sm:block absolute bottom-3 right-3 bg-brandNavy/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                            Drag to orbit • Scroll to zoom
+                        </div>
+                    </div>
+                    <canvas id="artwork-canvas" width="1024" height="1024" class="hidden"></canvas>
+                </div>
+
+                <form onsubmit="submitCustomizerOrder(event)" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-sm uppercase text-slate-500">3. Delivery Details</h3>
+                        <span id="order-total-display" class="text-xl font-extrabold text-brandRed">Rs. 350</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="cust-ord-name" required placeholder="Full Name *" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <input type="tel" id="cust-ord-phone" required placeholder="Phone / WhatsApp *" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <input type="text" id="cust-ord-address" required placeholder="Full Delivery Address *" class="sm:col-span-2 border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg">
+                        💬 Send Custom Order to WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-brandYellow text-sm font-semibold"></div>
+
+    <script src="config.js"></script>
+    <script src="customizer.js"></script>
+</body>
+</html>

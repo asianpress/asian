@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Institute | Asian Printing Press</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'] },
+                    colors: { brandNavy: '#0f172a', brandRed: '#dc2626', brandYellow: '#facc15' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="bg-brandNavy text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo1.png" alt="Asian Computer Institute Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 border-2 border-brandYellow shrink-0"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-10 h-10 rounded-xl bg-brandRed border-2 border-brandYellow items-center justify-center font-extrabold shrink-0">AP</div>
+                <div>
+                    <h1 class="text-base font-extrabold">Asian Computer Institute</h1>
+                    <p class="text-[11px] text-slate-300">Courses • 1,000-Q Quiz • Typing Club Studio • Type Blaster</p>
+                </div>
+            </a>
+            <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+                <a href="index.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🏠 Home &amp; Services</a>
+                <a href="customizer.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎨 2D/3D Customizer</a>
+                <a href="order.html" class="tab-inactive px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🛒 Place an Order</a>
+                <a href="institute.html" class="tab-active px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap">🎓 Computer Institute</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="flex-grow fade-in max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchInstituteTab('courses')" id="inst-btn-courses" class="bg-brandNavy text-white px-4 py-2 rounded-xl text-sm font-bold">🎓 Courses &amp; Admission</button>
+            <button type="button" onclick="switchInstituteTab('quiz')" id="inst-btn-quiz" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">📝 Loksewa Quizzes (1,000 Qs)</button>
+            <button type="button" onclick="switchInstituteTab('typing')" id="inst-btn-typing" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">⌨️ Typing Master</button>
+            <button type="button" onclick="switchInstituteTab('game')" id="inst-btn-game" class="bg-white border border-slate-300 text-slate-700 px-4 py-2 rounded-xl text-sm font-bold">💥 Type Blaster</button>
+        </div>
+
+        <!-- Courses -->
+        <div id="inst-tab-courses" class="space-y-6">
+            <div id="institute-courses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <form onsubmit="submitAdmissionRequest(event)" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                <h3 class="text-lg font-extrabold text-brandNavy">Admission Request Form</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="adm-name" required placeholder="Student name *" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm">
+                    <input type="tel" id="adm-phone" required placeholder="Phone / WhatsApp *" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm">
+                    <select id="adm-course" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white"></select>
+                    <select id="adm-time" class="border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm bg-white">
+                        <option>Morning</option><option>Day</option><option>Evening</option>
+                    </select>
+                </div>
+                <button type="submit" class="bg-brandRed hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl text-sm">Send admission request</button>
+            </form>
+        </div>
+
+        <!-- Quiz -->
+        <div id="inst-tab-quiz" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <h3 class="text-xl font-bold">Loksewa / Computer Operator MCQ Bank</h3>
+                    <span id="quiz-demo-badge" class="hidden inline-block mt-1 text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full"></span>
+                    <p id="quiz-progress-text" class="text-xs text-slate-500 mt-1">Loading demo bank...</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <select id="quiz-category" onchange="startQuizSession()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+                        <option value="All">All Categories</option>
+                        <option value="Computer Fundamentals">Computer Fundamentals</option>
+                        <option value="MS Word">MS Word</option>
+                        <option value="MS Excel">MS Excel</option>
+                        <option value="Networking & Internet">Networking &amp; Internet</option>
+                    </select>
+                    <select id="quiz-length" onchange="startQuizSession()" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white">
+                        <option value="10">10 Qs</option><option value="20" selected>20 Qs</option><option value="50">50 Qs</option>
+                    </select>
+                    <span id="quiz-timer-display" class="px-3 py-1.5 rounded-lg bg-slate-100 text-brandRed font-bold text-sm">⏱ 00:00</span>
+                </div>
+            </div>
+            <div id="quiz-container" class="space-y-3 max-h-[560px] overflow-y-auto"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <button type="button" onclick="submitQuiz()" class="bg-brandRed text-white font-bold px-6 py-2.5 rounded-xl text-sm">Submit Quiz</button>
+                <div id="quiz-score-box" class="hidden font-extrabold text-brandNavy bg-yellow-100 px-4 py-2 rounded-xl"></div>
+            </div>
+        </div>
+
+        <!-- Typing Club Studio (Advanced Typing Master) -->
+        <div id="inst-tab-typing" class="hidden bg-gradient-to-br from-slate-900 via-brandNavy to-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-800 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest bg-brandYellow text-brandNavy px-2.5 py-0.5 rounded-full">EdClub-Style Pro Trainer</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mt-1">⌨️ Typing Master Studio</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="typing-lesson" onchange="selectTypingLesson()" class="border border-white/20 rounded-xl px-3 py-1.5 text-sm bg-slate-800 text-white font-semibold">
+                        <option value="home">Lesson 1: Home Row Drills</option>
+                        <option value="top">Lesson 2: Top Row Reach</option>
+                        <option value="bottom">Lesson 3: Bottom Row Reach</option>
+                        <option value="en1">Passage: English #1 (Bara)</option>
+                        <option value="en2">Passage: English #2 (Loksewa)</option>
+                        <option value="ne1">Passage: Nepali #1 (Devanagari)</option>
+                    </select>
+                    <select id="typing-duration" onchange="resetTypingTest()" class="border border-white/20 rounded-xl px-3 py-1.5 text-sm bg-slate-800 text-white font-semibold">
+                        <option value="60" selected>1 Min</option><option value="120">2 Min</option>
+                    </select>
+                    <button type="button" id="btn-typing-sound" onclick="toggleTypingSound()" class="bg-white/10 hover:bg-white/20 border border-white/20 px-3 py-1.5 rounded-xl text-xs font-bold">🔊 Sound: ON</button>
+                    <button type="button" onclick="resetTypingTest()" class="bg-brandRed hover:bg-red-700 text-white px-4 py-1.5 rounded-xl text-sm font-bold">↻ Restart</button>
+                </div>
+            </div>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex-1 min-w-[200px]">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span id="typing-lesson-title" class="font-bold text-brandYellow">Home Row Drills</span>
+                        <span id="typing-progress-pct" class="text-slate-300 font-bold">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="typing-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-brandYellow transition-all duration-150" style="width:0%"></div>
+                    </div>
+                </div>
+                <div id="typing-stars" class="text-lg tracking-wider" title="Lesson rating">☆☆☆</div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10"><p class="text-[10px] font-bold text-slate-300">TIME</p><p id="typing-timer" class="text-xl font-extrabold">60s</p></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10"><p class="text-[10px] font-bold text-slate-300">NET WPM</p><p id="typing-net-wpm" class="text-xl font-extrabold text-brandYellow">0</p></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10"><p class="text-[10px] font-bold text-slate-300">GROSS WPM</p><p id="typing-gross-wpm" class="text-xl font-extrabold text-sky-300">0</p></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10"><p class="text-[10px] font-bold text-slate-300">ACCURACY</p><p id="typing-acc" class="text-xl font-extrabold text-emerald-400">100%</p></div>
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10 col-span-2 sm:col-span-1"><p class="text-[10px] font-bold text-slate-300">STREAK / ERR</p><p class="text-xl font-extrabold"><span id="typing-streak" class="text-amber-300">0</span><span class="text-slate-400 text-sm mx-1">/</span><span id="typing-errors" class="text-rose-400">0</span></p></div>
+            </div>
+
+            <div id="typing-prompt" class="bg-slate-950/90 border-2 border-slate-700 rounded-2xl p-5 font-mono text-lg leading-relaxed tracking-wide"></div>
+            <textarea id="typing-input" rows="3" oninput="handleTypingInput()" placeholder="Click here and type — watch the finger-zone guide below..." class="w-full border-2 border-sky-400/70 focus:border-brandYellow rounded-2xl p-3.5 font-mono bg-slate-950 text-white outline-none"></textarea>
+
+            <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span id="typing-finger-hint" class="font-bold text-brandYellow">Next key: F • Left Index</span>
+                    <div class="flex flex-wrap gap-1.5 text-slate-900 font-bold">
+                        <span class="fz-pinky px-2 py-0.5 rounded">Pinky</span>
+                        <span class="fz-ring px-2 py-0.5 rounded">Ring</span>
+                        <span class="fz-middle px-2 py-0.5 rounded">Middle</span>
+                        <span class="fz-lindex px-2 py-0.5 rounded">L-Index</span>
+                        <span class="fz-rindex px-2 py-0.5 rounded">R-Index</span>
+                        <span class="fz-thumb px-2 py-0.5 rounded">Thumb</span>
+                    </div>
+                </div>
+                <div id="qwerty-keyboard" class="overflow-x-auto pb-1"></div>
+            </div>
+        </div>
+
+        <!-- Type Blaster -->
+        <div id="inst-tab-game" class="hidden bg-gradient-to-br from-slate-900 via-brandNavy to-slate-950 text-white rounded-3xl p-6 shadow-xl border border-slate-800 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest bg-brandRed text-white px-2.5 py-0.5 rounded-full">Arcade Typing Defense</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mt-1">💥 Type Blaster</h3>
+                </div>
+                <div class="flex flex-wrap gap-2.5 items-center text-sm font-bold">
+                    <span class="bg-white/10 px-3 py-1.5 rounded-xl">Score: <b id="zt-score" class="text-brandYellow">0</b></span>
+                    <span class="bg-white/10 px-3 py-1.5 rounded-xl">Wave: <b id="zt-wave" class="text-sky-300">1</b></span>
+                    <span class="bg-white/10 px-3 py-1.5 rounded-xl">Combo: <b id="zt-combo" class="text-emerald-400">0x</b></span>
+                    <button type="button" id="btn-zt-sound" onclick="toggleZTSound()" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl text-xs">🔊 SFX: ON</button>
+                    <button type="button" onclick="startZType()" class="bg-brandRed hover:bg-red-700 text-white px-4 py-1.5 rounded-xl">▶ Launch</button>
+                </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden border-4 border-slate-700 bg-[#070b14] shadow-2xl">
+                <canvas id="ztype-canvas"></canvas>
+                <div id="zt-overlay" class="absolute inset-0 flex flex-col items-center justify-center text-white bg-slate-950/85 p-6 text-center">
+                    <p class="text-3xl font-extrabold text-brandYellow mb-2">TYPE BLASTER</p>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-md mb-4">Type incoming words to fire plasma lasers, chain combos, and detonate shockwaves before they reach your ship.</p>
+                    <button type="button" onclick="startZType()" class="bg-brandRed hover:bg-red-700 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm shadow-lg">▶ Launch Type Blaster</button>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:hidden">
+                <input type="text" id="zt-mobile-input" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Tap to type &amp; fire on mobile..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            </div>
+        </div>
+    </main>    </main>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-brandNavy text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-brandYellow text-sm font-semibold"></div>
+
+    <script src="config.js"></script>
+    <script src="questions.js"></script>
+    <script src="institute.js"></script>
+</body>
+</html>
